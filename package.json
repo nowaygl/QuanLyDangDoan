@@ -1,0 +1,53 @@
+{
+  "name": "quan-ly-dang-doan-lu96",
+  "version": "5.5.0",
+  "description": "Hệ thống Quản lý Công tác Đảng & Đoàn OFFLINE 5.5 - Tác giả: Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96",
+  "main": "main.js",
+  "author": "Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vn.lu96.t1.quanlydangdoan",
+    "productName": "QuanLyDangDoan_Lu96",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "web/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "QuanLy_DangDoan_Lu96_Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quản lý Đảng & Đoàn - Lữ đoàn 96",
+      "artifactName": "Setup_QuanLy_DangDoan_Lu96_v${version}.exe"
+    }
+  }
+}
