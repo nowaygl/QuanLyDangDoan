@@ -1,7 +1,7 @@
 {
   "name": "quan-ly-dang-doan-lu96",
-  "version": "5.5.1",
-  "description": "Hệ thống Quản lý Công tác Đảng & Đoàn OFFLINE 5.5 - Tác giả: Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96",
+  "version": "5.6.0",
+  "description": "Hệ thống Quản lý Công tác Đảng & Đoàn OFFLINE 5.6 - Tác giả: Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96",
   "main": "main.js",
   "author": "Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96",
   "scripts": {
