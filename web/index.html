@@ -1137,7 +1137,7 @@ table.data-table tbody tr:hover { background: #f8fafc; }
 </div>
 
 <!-- LOGIN SCREEN -->
-<div class="login-screen" id="loginScreen">
+<div class="login-screen open" id="loginScreen">
   <div class="login-card">
     <div class="login-emblems" id="loginEmblems"></div>
     <h2>Hệ thống Quản lý Đảng &amp; Đoàn</h2>
@@ -4306,8 +4306,15 @@ table.data-table tbody tr:hover { background: #f8fafc; }
     setTimeout(() => appendAiMsg(answerAiQuery(q), 'bot'), 150);
   }));
 
-  // Initial render
+  // Initial render & ALWAYS lock on startup/restart
   render();
+  document.getElementById('loginEmblems').innerHTML = svgAppLogo(64);
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginScreen').classList.add('open');
+  setTimeout(() => {
+    const lp = document.getElementById('loginPass');
+    if (lp) lp.focus();
+  }, 60);
 })();
 </script>
 </body>
