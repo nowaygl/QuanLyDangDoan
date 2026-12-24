@@ -1,0 +1,60 @@
+name: Build Windows EXE (QuanLy Dang Doan Lu96)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-organize flattened files if needed
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path web, assets | Out-Null
+          if (Test-Path "index.html") { Move-Item -Force "index.html" "web/index.html" }
+          if (Test-Path "HeThong_QuanLy_DangDoan_Offline.html") { Move-Item -Force "HeThong_QuanLy_DangDoan_Offline.html" "web/index.html" }
+          if (Test-Path "icon.ico") { Move-Item -Force "icon.ico" "assets/icon.ico" }
+          if (Test-Path "icon.png") { Move-Item -Force "icon.png" "assets/icon.png" }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        shell: pwsh
+        run: npm install
+
+      - name: Build Windows Portable and Setup EXE
+        shell: pwsh
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Verify built executables
+        shell: pwsh
+        run: Get-ChildItem -Path dist -Filter "*.exe" | Select-Object Name, Length
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v5.5.0-${{ github.run_number }}
+          name: QuanLy Dang Doan Lu96 v5.5.0 (Build ${{ github.run_number }})
+          body: |
+            Hệ thống Quản lý Công tác Đảng & Đoàn (OFFLINE 5.5)
+            Tác giả: Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96
+
+            - **QuanLy_DangDoan_Lu96_Portable.exe**: Chạy trực tiếp trên Windows không cần cài đặt.
+            - **Setup_QuanLy_DangDoan_Lu96_v5.5.0.exe**: Bộ cài đặt Windows tạo shortcut ngoài Desktop.
+          files: |
+            dist/QuanLy_DangDoan_Lu96_Portable.exe
+            dist/Setup_QuanLy_DangDoan_Lu96_v5.5.0.exe
+          fail_on_unmatched_files: true
