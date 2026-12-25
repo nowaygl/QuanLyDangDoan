@@ -46,15 +46,15 @@ jobs:
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v5.6.0-${{ github.run_number }}
-          name: QuanLy Dang Doan Lu96 v5.6.0 (Build ${{ github.run_number }})
+          tag_name: v5.6.2-${{ github.run_number }}
+          name: QuanLy Dang Doan Lu96 v5.6.2 (Build ${{ github.run_number }})
           body: |
-            Hệ thống Quản lý Công tác Đảng & Đoàn (OFFLINE 5.6.0)
+            Hệ thống Quản lý Công tác Đảng & Đoàn (OFFLINE 5.6.2)
             Tác giả: Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96
 
-            - **QuanLy_DangDoan_Lu96_v5.6.0_Portable.exe**: Chạy trực tiếp trên Windows không cần cài đặt.
-            - **Setup_QuanLy_DangDoan_Lu96_v5.6.0.exe**: Bộ cài đặt Windows tạo shortcut ngoài Desktop.
+            - **QuanLy_DangDoan_Lu96_v5.6.2_Portable.exe**: Chạy trực tiếp trên Windows không cần cài đặt.
+            - **Setup_QuanLy_DangDoan_Lu96_v5.6.2.exe**: Bộ cài đặt Windows tạo shortcut ngoài Desktop.
           files: |
-            dist/QuanLy_DangDoan_Lu96_v5.6.0_Portable.exe
-            dist/Setup_QuanLy_DangDoan_Lu96_v5.6.0.exe
+            dist/QuanLy_DangDoan_Lu96_v5.6.2_Portable.exe
+            dist/Setup_QuanLy_DangDoan_Lu96_v5.6.2.exe
           fail_on_unmatched_files: true
